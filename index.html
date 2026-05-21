@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Hoàng Mạnh Đạt — Sinh viên Luật | Legal Creator</title>
+<meta name="description" content="Hoàng Mạnh Đạt — Sinh viên năm 3 Trường Đại học Luật Hà Nội, TikTok Legal Creator. Portfolio & CV Online."/>
+<meta property="og:title" content="Hoàng Mạnh Đạt — Portfolio & CV Online"/>
+<meta property="og:type" content="website"/>
+<!-- EmailJS -->
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+/* =====================================================================
+   DESIGN TOKENS
+===================================================================== */
+:root{
+  --navy-950:#040b18;--navy-900:#071428;--navy-800:#0c2245;--navy-700:#123569;
+  --navy-600:#1a4a8a;--navy-500:#1e5fa8;--navy-400:#3278c5;--navy-300:#5b9bd6;
+  --navy-200:#a8cce8;--navy-100:#ddeef8;--navy-50:#f0f7fc;
+  --white:#fff;--gray-50:#f8f9fa;--gray-100:#f1f3f5;--gray-200:#e9ecef;
+  --gray-300:#dee2e6;--gray-400:#ced4da;--gray-500:#adb5bd;--gray-600:#6c757d;
+  --gray-700:#495057;--gray-800:#343a40;--gray-900:#212529;
+  --gold:#c9a84c;--gold-light:#e8c97a;
+  --bg:var(--white);--bg-subtle:var(--navy-50);--bg-muted:var(--gray-100);
+  --surface:var(--white);--surface-el:var(--white);
+  --border:var(--gray-200);--border-sub:var(--gray-100);
+  --text-1:var(--gray-900);--text-2:var(--gray-600);--text-3:var(--gray-400);
+  --accent:var(--navy-600);--accent-h:var(--navy-700);--accent-l:var(--navy-100);
+  --section-py:6.5rem;--radius-sm:0.375rem;--radius:0.75rem;--radius-lg:1.25rem;--radius-xl:2rem;
+  --font-d:'Cormorant Garamond',Georgia,serif;--font-b:'DM Sans',system-ui,sans-serif;--font-m:'DM Mono','Courier New',monospace;
+  --sh-sm:0 1px 3px rgba(4,11,24,.06),0 1px 2px rgba(4,11,24,.04);
+  --sh:0 4px 16px rgba(4,11,24,.08),0 2px 6px rgba(4,11,24,.04);
+  --sh-lg:0 16px 40px rgba(4,11,24,.12),0 4px 12px rgba(4,11,24,.06);
+  --ease-expo:cubic-bezier(.16,1,.3,1);--ease-io:cubic-bezier(.4,0,.2,1);
+}
+[data-theme="dark"]{
+  --bg:#090f1a;--bg-subtle:#0d1526;--bg-muted:#111d33;--surface:#111d33;--surface-el:#162440;
+  --border:#1e3050;--border-sub:#162440;
+  --text-1:#e8f0fa;--text-2:#8ba5c8;--text-3:#4a6585;
+  --accent:var(--navy-400);--accent-h:var(--navy-300);--accent-l:rgba(50,120,197,.15);
+  --sh-sm:0 1px 3px rgba(0,0,0,.3);--sh:0 4px 16px rgba(0,0,0,.4);--sh-lg:0 16px 40px rgba(0,0,0,.5);
+}
+
+/* =====================================================================
+   RESET & BASE
+===================================================================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text-1);line-height:1.7;overflow-x:hidden;transition:background .28s var(--ease-io),color .28s var(--ease-io)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;border:none;background:none;font:inherit}
+ul{list-style:none}
+input,textarea,select{font:inherit}
+
+/* =====================================================================
+   SCROLL PROGRESS
+===================================================================== */
+#scroll-progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--navy-600),var(--navy-400),var(--gold));z-index:9999;transition:width .1s linear}
+
+/* =====================================================================
+   LOADING
+===================================================================== */
+#loading{position:fixed;inset:0;background:var(--navy-950);z-index:10000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;transition:opacity .6s var(--ease-io),visibility .6s}
+#loading.hidden{opacity:0;visibility:hidden}
+.load-mono{font-family:var(--font-d);font-size:3rem;font-weight:600;color:#fff;letter-spacing:.05em}
+.load-mono span{color:var(--gold)}
+.load-bar-w{width:120px;height:1px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.load-bar{height:100%;background:linear-gradient(90deg,var(--navy-400),var(--gold));animation:loadBar 1.4s var(--ease-expo) forwards}
+@keyframes loadBar{from{width:0}to{width:100%}}
+
+/* =====================================================================
+   EDIT MODE PANEL
+===================================================================== */
+/* Floating edit toggle button */
+#edit-toggle{
+  position:fixed;bottom:2rem;left:2rem;z-index:2000;
+  display:flex;align-items:center;gap:.5rem;
+  padding:.6rem 1.1rem;border-radius:var(--radius);
+  background:var(--navy-800);color:#fff;
+  font-size:.8125rem;font-weight:600;letter-spacing:.03em;
+  box-shadow:var(--sh-lg);transition:all .25s var(--ease-expo);
+  border:1px solid rgba(255,255,255,.12);
+}
+[data-theme="dark"] #edit-toggle{background:var(--navy-600)}
+#edit-toggle:hover{transform:translateY(-2px);box-shadow:0 20px 40px rgba(4,11,24,.25)}
+#edit-toggle svg{width:.9rem;height:.9rem;transition:transform .3s}
+body.edit-mode #edit-toggle{background:#059669;border-color:rgba(255,255,255,.2)}
+body.edit-mode #edit-toggle svg{transform:rotate(45deg)}
+
+/* Edit mode visual feedback — make editable areas highlighted */
+body.edit-mode [contenteditable="true"]{
+  outline:2px dashed rgba(5,150,105,.5)!important;
+  outline-offset:2px;
+  border-radius:4px;
+  cursor:text;
+  position:relative;
+}
+body.edit-mode [contenteditable="true"]:focus{
+  outline:2px solid #059669!important;
+  background:rgba(5,150,105,.04);
+}
+body.edit-mode [contenteditable="true"]:hover::after{
+  content:'✏️ nhấn để sửa';
+  position:absolute;top:-1.4rem;left:0;
+  font-size:.6rem;font-family:var(--font-m);
+  background:#059669;color:#fff;
+  padding:.15rem .4rem;border-radius:3px;
+  pointer-events:none;white-space:nowrap;z-index:100;
+  font-style:normal;
+}
+
+/* Edit mode notification bar */
+#edit-bar{
+  position:fixed;top:0;left:0;right:0;z-index:1500;
+  background:linear-gradient(90deg,#059669,#047857);
+  color:#fff;font-size:.78rem;font-weight:500;letter-spacing:.03em;
+  text-align:center;padding:.45rem 1rem;
+  transform:translateY(-100%);transition:transform .3s var(--ease-expo);
+  display:flex;align-items:center;justify-content:center;gap:1.5rem;
+}
+#edit-bar.show{transform:translateY(0)}
+.edit-bar-btn{
+  background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);
+  color:#fff;font-size:.72rem;font-weight:600;padding:.25rem .7rem;
+  border-radius:99px;cursor:pointer;transition:background .2s;
+}
+.edit-bar-btn:hover{background:rgba(255,255,255,.35)}
+
+/* Avatar upload overlay */
+#avatar-upload-zone{
+  position:absolute;inset:0;border-radius:var(--radius-xl);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;gap:.5rem;
+  background:rgba(5,150,105,.85);color:#fff;cursor:pointer;
+  font-size:.8125rem;font-weight:600;z-index:10;
+  transition:opacity .2s;
+}
+#avatar-upload-zone svg{width:2rem;height:2rem}
+body.edit-mode #avatar-upload-zone{display:flex}
+#avatar-file-input{display:none}
+
+/* Stats edit popup */
+.stat-editable{cursor:pointer;position:relative}
+body.edit-mode .stat-editable:hover .stat-edit-hint{opacity:1}
+.stat-edit-hint{
+  position:absolute;top:-1.6rem;left:50%;transform:translateX(-50%);
+  background:#059669;color:#fff;font-size:.6rem;
+  padding:.15rem .4rem;border-radius:3px;white-space:nowrap;
+  opacity:0;transition:opacity .2s;pointer-events:none;
+  font-family:var(--font-m);
+}
+
+/* =====================================================================
+   UTILITIES
+===================================================================== */
+.container{max-width:72rem;margin:0 auto;padding:0 1.5rem}
+@media(min-width:768px){.container{padding:0 2.5rem}}
+.section{padding:var(--section-py) 0}
+.section-alt{background:var(--bg-subtle)}
+.section-label{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-m);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:1rem}
+.section-label::before{content:'';display:block;width:1.5rem;height:1px;background:var(--accent)}
+.section-title{font-family:var(--font-d);font-size:clamp(2rem,4vw,3rem);font-weight:600;line-height:1.15;letter-spacing:-.02em;color:var(--text-1);margin-bottom:1.25rem}
+.section-sub{font-size:1.0625rem;color:var(--text-2);max-width:52ch;line-height:1.75}
+.section-header{margin-bottom:3.5rem}
+.divider{width:3rem;height:2px;background:linear-gradient(90deg,var(--accent),transparent);border-radius:99px;margin:1.5rem 0}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--ease-expo),transform .7s var(--ease-expo)}
+.reveal.vis{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* =====================================================================
+   NAVBAR
+===================================================================== */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.25rem 0;transition:all .28s var(--ease-io)}
+#navbar.scrolled{padding:.875rem 0;background:rgba(255,255,255,.88);backdrop-filter:blur(20px) saturate(180%);border-bottom:1px solid var(--border-sub);box-shadow:var(--sh-sm)}
+[data-theme="dark"] #navbar.scrolled{background:rgba(9,15,26,.9)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between}
+.nav-logo{font-family:var(--font-d);font-size:1.375rem;font-weight:600;color:var(--text-1);transition:color .15s}
+.nav-logo span{color:var(--accent)}
+.nav-links{display:flex;gap:.25rem}
+.nav-link{font-size:.875rem;color:var(--text-2);padding:.5rem .875rem;border-radius:var(--radius-sm);transition:all .15s}
+.nav-link:hover{color:var(--text-1);background:var(--bg-subtle)}
+.nav-actions{display:flex;align-items:center;gap:.75rem}
+.theme-toggle{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border-radius:var(--radius-sm);color:var(--text-2);border:1px solid var(--border);background:var(--surface);transition:all .15s}
+.theme-toggle:hover{color:var(--text-1);background:var(--bg-muted)}
+.theme-toggle svg{width:1rem;height:1rem}
+[data-theme="dark"] .icon-sun{display:block}[data-theme="dark"] .icon-moon{display:none}
+[data-theme="light"] .icon-sun{display:none}[data-theme="light"] .icon-moon{display:block}
+.btn-nav-cta{font-size:.8125rem;font-weight:500;padding:.5rem 1.125rem;border-radius:var(--radius-sm);background:var(--navy-800);color:#fff;transition:all .15s;letter-spacing:.02em}
+.btn-nav-cta:hover{background:var(--navy-700);transform:translateY(-1px)}
+[data-theme="dark"] .btn-nav-cta{background:var(--navy-500)}
+.hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;width:2.25rem;height:2.25rem;padding:.5rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface)}
+.hamburger span{display:block;width:100%;height:1.5px;background:var(--text-1);border-radius:99px;transition:all .28s}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--bg);z-index:999;padding:5.5rem 2rem 3rem;flex-direction:column;gap:.5rem;transform:translateX(100%);transition:transform .5s var(--ease-expo)}
+.mobile-menu.open{display:flex;transform:translateX(0)}
+.mobile-menu-link{font-family:var(--font-d);font-size:1.75rem;font-weight:500;color:var(--text-1);padding:.75rem 0;border-bottom:1px solid var(--border-sub);transition:color .15s,padding-left .28s}
+.mobile-menu-link:hover{color:var(--accent);padding-left:.5rem}
+@media(max-width:900px){.nav-links,.btn-nav-cta{display:none}.hamburger{display:flex}}
+
+/* =====================================================================
+   BUTTONS
+===================================================================== */
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;font-size:.9375rem;font-weight:500;padding:.8125rem 1.75rem;border-radius:var(--radius-sm);background:var(--navy-800);color:#fff;transition:all .28s var(--ease-expo);letter-spacing:.01em}
+.btn-primary:hover{background:var(--navy-700);transform:translateY(-2px);box-shadow:var(--sh)}
+[data-theme="dark"] .btn-primary{background:var(--navy-500)}
+[data-theme="dark"] .btn-primary:hover{background:var(--navy-400)}
+.btn-secondary{display:inline-flex;align-items:center;gap:.5rem;font-size:.9375rem;font-weight:500;padding:.8125rem 1.75rem;border-radius:var(--radius-sm);background:transparent;color:var(--text-1);border:1px solid var(--border);transition:all .28s var(--ease-expo)}
+.btn-secondary:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);background:var(--accent-l)}
+.btn-primary svg,.btn-secondary svg{width:1rem;height:1rem;flex-shrink:0}
+
+/* =====================================================================
+   HERO
+===================================================================== */
+#hero{min-height:100svh;display:flex;align-items:center;position:relative;overflow:hidden;padding:8rem 0 5rem}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hbc{position:absolute;border-radius:50%;filter:blur(80px);opacity:.07}
+.hbc1{width:600px;height:600px;background:var(--navy-500);top:-150px;right:-100px}
+.hbc2{width:400px;height:400px;background:var(--gold);bottom:0;left:-80px;opacity:.05}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(var(--border-sub) 1px,transparent 1px),linear-gradient(90deg,var(--border-sub) 1px,transparent 1px);background-size:48px 48px;mask-image:radial-gradient(ellipse at 70% 40%,black 20%,transparent 70%);opacity:.4}
+[data-theme="dark"] .hero-grid{opacity:.2}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:.625rem;font-family:var(--font-m);font-size:.6875rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:1.5rem}
+.hero-eyebrow::before{content:'';width:2rem;height:1px;background:var(--text-3)}
+.hero-name{font-family:var(--font-d);font-size:clamp(2.75rem,6vw,5rem);font-weight:600;line-height:1.05;letter-spacing:-.03em;color:var(--text-1);margin-bottom:.75rem}
+.hero-name .first-name{display:block}
+.hero-name .last-name{display:block;background:linear-gradient(135deg,var(--navy-600) 0%,var(--navy-400) 50%,var(--navy-500) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+[data-theme="dark"] .hero-name .last-name{background:linear-gradient(135deg,var(--navy-300) 0%,var(--navy-200) 60%,var(--gold-light) 100%);-webkit-background-clip:text;background-clip:text}
+.hero-title{font-size:1.0625rem;color:var(--text-2);margin-bottom:1.75rem;font-weight:400}
+.hero-desc{font-size:1rem;color:var(--text-2);line-height:1.8;max-width:48ch;margin-bottom:2.5rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.875rem;margin-bottom:3rem}
+.hero-stats{display:flex;gap:2.5rem}
+.stat-val{font-family:var(--font-d);font-size:2rem;font-weight:600;color:var(--text-1);line-height:1;letter-spacing:-.03em}
+.stat-lbl{font-size:.75rem;color:var(--text-3);margin-top:.25rem;letter-spacing:.05em;text-transform:uppercase}
+.hero-visual{display:flex;justify-content:flex-end;align-items:center;position:relative}
+.hero-avatar-wrap{position:relative;width:340px;height:420px}
+.hero-avatar-bg{position:absolute;inset:0;border-radius:var(--radius-xl);background:linear-gradient(145deg,var(--navy-100),var(--navy-200));transform:rotate(3deg);transition:transform .5s var(--ease-expo)}
+[data-theme="dark"] .hero-avatar-bg{background:linear-gradient(145deg,var(--navy-800),var(--navy-700))}
+.hero-avatar-wrap:hover .hero-avatar-bg{transform:rotate(1deg) scale(1.01)}
+.hero-avatar-img{position:absolute;inset:0;border-radius:var(--radius-xl);overflow:hidden;background:var(--bg-muted);display:flex;align-items:center;justify-content:center}
+.hero-avatar-img img{width:100%;height:100%;object-fit:cover;object-position:top center}
+.avatar-placeholder{width:100%;height:100%;background:linear-gradient(160deg,var(--navy-800) 0%,var(--navy-600) 60%,var(--navy-400) 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.avatar-placeholder::before{content:'HMĐ';position:absolute;top:50%;left:50%;transform:translate(-50%,-60%);font-family:var(--font-d);font-size:5rem;font-weight:600;color:rgba(255,255,255,.15);letter-spacing:-.04em}
+.avatar-placeholder-note{position:absolute;bottom:1rem;font-size:.7rem;font-family:var(--font-m);color:rgba(255,255,255,.4);letter-spacing:.1em}
+.hero-avail{position:absolute;top:-.75rem;right:-1rem;display:flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--border);border-radius:99px;padding:.375rem .75rem;font-size:.6875rem;font-weight:500;color:var(--text-2);box-shadow:var(--sh)}
+.avail-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:pulse-g 2s ease-in-out infinite}
+@keyframes pulse-g{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(34,197,94,.4)}50%{box-shadow:0 0 0 5px rgba(34,197,94,0)}}
+.hero-badge{position:absolute;bottom:-1rem;left:-2rem;background:var(--surface-el);border:1px solid var(--border);border-radius:var(--radius);padding:.875rem 1.25rem;box-shadow:var(--sh-lg);display:flex;align-items:center;gap:.75rem;white-space:nowrap}
+.hero-badge-icon{width:2.25rem;height:2.25rem;border-radius:.5rem;background:linear-gradient(135deg,var(--navy-600),var(--navy-400));display:flex;align-items:center;justify-content:center;color:#fff;font-size:1rem;flex-shrink:0}
+.hero-badge-title{font-size:.8125rem;font-weight:600;color:var(--text-1)}
+.hero-badge-sub{font-size:.6875rem;color:var(--text-3);margin-top:1px}
+@media(max-width:900px){.hero-inner{grid-template-columns:1fr;gap:3rem}.hero-visual{justify-content:center;order:-1}.hero-avatar-wrap{width:260px;height:320px}.hero-badge{left:-.5rem}}
+
+/* =====================================================================
+   ABOUT
+===================================================================== */
+.about-grid{display:grid;grid-template-columns:5fr 4fr;gap:5rem;align-items:start}
+.about-text p{color:var(--text-2);line-height:1.85;margin-bottom:1.25rem;font-size:1.0625rem}
+.about-text p:first-of-type{font-size:1.125rem;color:var(--text-1);font-weight:400}
+/* Contact info cards — modern icons */
+.contact-cards{display:flex;flex-direction:column;gap:.75rem;margin-top:.5rem}
+.contact-card{display:flex;align-items:center;gap:.875rem;padding:.875rem 1.125rem;background:var(--surface);border:1px solid var(--border-sub);border-radius:var(--radius);transition:all .28s var(--ease-expo)}
+.contact-card:hover{border-color:var(--accent);box-shadow:var(--sh);transform:translateX(3px)}
+.cc-icon{width:2.25rem;height:2.25rem;flex-shrink:0;border-radius:.5rem;display:flex;align-items:center;justify-content:center}
+.cc-icon svg{width:1rem;height:1rem}
+.cc-icon-email{background:#eff6ff;color:#1d4ed8}
+[data-theme="dark"] .cc-icon-email{background:rgba(29,78,216,.15);color:#93c5fd}
+.cc-icon-phone{background:#f0fdf4;color:#16a34a}
+[data-theme="dark"] .cc-icon-phone{background:rgba(22,163,74,.15);color:#86efac}
+.cc-icon-location{background:#fff7ed;color:#ea580c}
+[data-theme="dark"] .cc-icon-location{background:rgba(234,88,12,.15);color:#fdba74}
+.cc-label{font-size:.6875rem;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.1rem}
+.cc-value{font-size:.875rem;color:var(--text-1);font-weight:500}
+/* Highlights */
+.about-highlights{display:flex;flex-direction:column;gap:1rem}
+.about-hi{background:var(--surface);border:1px solid var(--border-sub);border-radius:var(--radius);overflow:hidden;transition:all .28s var(--ease-expo)}
+.about-hi:hover{border-color:var(--accent);box-shadow:var(--sh)}
+.about-hi-header{display:flex;align-items:center;gap:.875rem;padding:1.125rem 1.25rem;cursor:pointer;user-select:none}
+.about-hi-icon{width:2rem;height:2rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--accent-l);color:var(--accent);border-radius:.5rem;font-size:.875rem}
+.about-hi-title{font-size:.875rem;font-weight:600;color:var(--text-1);flex:1}
+.about-hi-chevron{width:1rem;height:1rem;color:var(--text-3);transition:transform .28s var(--ease-expo)}
+.about-hi.open .about-hi-chevron{transform:rotate(180deg)}
+.about-hi-body{max-height:0;overflow:hidden;transition:max-height .4s var(--ease-expo)}
+.about-hi.open .about-hi-body{max-height:200px}
+.about-hi-content{padding:.75rem 1.25rem 1.125rem 3.625rem;font-size:.875rem;color:var(--text-2);line-height:1.75}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:2.5rem}}
+
+/* =====================================================================
+   SKILLS
+===================================================================== */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.skill-cat{background:var(--surface);border:1px solid var(--border-sub);border-radius:var(--radius-lg);padding:1.75rem;transition:all .28s var(--ease-expo)}
+.skill-cat:hover{border-color:var(--accent);box-shadow:var(--sh);transform:translateY(-3px)}
+.skill-cat-header{display:flex;align-items:center;gap:.75rem;margin-bottom:1.5rem}
+.skill-cat-icon{width:2.5rem;height:2.5rem;background:var(--accent-l);color:var(--accent);border-radius:.625rem;display:flex;align-items:center;justify-content:center;font-size:1.125rem}
+.skill-cat-title{font-size:.9375rem;font-weight:600;color:var(--text-1)}
+.skill-item{margin-bottom:1.125rem}.skill-item:last-child{margin-bottom:0}
+.skill-hd{display:flex;justify-content:space-between;margin-bottom:.4rem}
+.skill-name{font-size:.875rem;color:var(--text-2)}
+.skill-pct{font-family:var(--font-m);font-size:.6875rem;color:var(--text-3)}
+.skill-bar{height:3px;background:var(--bg-muted);border-radius:99px;overflow:hidden}
+.skill-fill{height:100%;background:linear-gradient(90deg,var(--navy-600),var(--navy-400));border-radius:99px;transform-origin:left;transform:scaleX(0);transition:transform 1s var(--ease-expo)}
+.soft-chips{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.soft-chip{font-size:.8125rem;padding:.35rem .875rem;border-radius:99px;border:1px solid var(--border);color:var(--text-2);background:var(--bg-subtle);transition:all .15s;cursor:default}
+.soft-chip:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
+
+/* =====================================================================
+   EDUCATION TIMELINE
+===================================================================== */
+.edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:.625rem;bottom:0;width:1px;background:linear-gradient(to bottom,var(--accent),transparent)}
+.tl-item{position:relative;padding-bottom:2.5rem;cursor:pointer}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-2rem;top:.5rem;width:.625rem;height:.625rem;border-radius:50%;background:var(--accent);border:2px solid var(--bg);box-shadow:0 0 0 3px var(--accent-l);transition:transform .25s}
+.tl-item:hover .tl-dot{transform:scale(1.4)}
+.tl-period{font-family:var(--font-m);font-size:.6875rem;color:var(--text-3);letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.tl-title{font-family:var(--font-d);font-size:1.375rem;font-weight:600;color:var(--text-1);line-height:1.25;margin-bottom:.25rem}
+.tl-org{font-size:.9375rem;color:var(--accent);font-weight:500;margin-bottom:.75rem}
+.tl-summary{font-size:.9375rem;color:var(--text-2);line-height:1.75}
+/* expandable detail */
+.tl-detail{max-height:0;overflow:hidden;transition:max-height .4s var(--ease-expo)}
+.tl-item.open .tl-detail{max-height:400px}
+.tl-detail-inner{padding:.875rem 0 .25rem;font-size:.875rem;color:var(--text-2);line-height:1.8}
+.tl-tags{display:flex;flex-wrap:wrap;gap:.375rem;margin-top:.875rem}
+.tl-tag{font-size:.6875rem;font-family:var(--font-m);padding:.25rem .625rem;border-radius:var(--radius-sm);background:var(--accent-l);color:var(--accent)}
+.tl-expand-hint{font-size:.6875rem;font-family:var(--font-m);color:var(--text-3);margin-top:.625rem;display:flex;align-items:center;gap:.3rem;transition:color .15s}
+.tl-item:hover .tl-expand-hint{color:var(--accent)}
+.tl-expand-hint svg{width:.75rem;height:.75rem;transition:transform .28s}
+.tl-item.open .tl-expand-hint svg{transform:rotate(180deg)}
+@media(max-width:768px){.edu-grid{grid-template-columns:1fr;gap:2.5rem}}
+
+/* =====================================================================
+   PROJECTS
+===================================================================== */
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.proj-card{background:var(--surface);border:1px solid var(--border-sub);border-radius:var(--radius-lg);overflow:hidden;transition:all .28s var(--ease-expo);display:flex;flex-direction:column}
+.proj-card:hover{transform:translateY(-5px);box-shadow:var(--sh-lg);border-color:var(--accent)}
+.proj-thumb{height:160px;display:flex;align-items:center;justify-content:center;font-size:2.5rem}
+.proj-body{padding:1.5rem;flex:1;display:flex;flex-direction:column}
+.proj-label{font-family:var(--font-m);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-3);margin-bottom:.5rem}
+.proj-title{font-family:var(--font-d);font-size:1.25rem;font-weight:600;color:var(--text-1);margin-bottom:.625rem;line-height:1.3}
+.proj-desc{font-size:.875rem;color:var(--text-2);line-height:1.7;flex:1}
+.proj-footer{display:flex;align-items:center;justify-content:space-between;margin-top:1.25rem;padding-top:1.25rem;border-top:1px solid var(--border-sub)}
+.proj-tags{display:flex;flex-wrap:wrap;gap:.35rem}
+.proj-tag{font-size:.6rem;font-family:var(--font-m);padding:.2rem .5rem;border-radius:var(--radius-sm);background:var(--bg-muted);color:var(--text-3);text-transform:uppercase}
+.proj-link{display:flex;align-items:center;gap:.35rem;font-size:.8125rem;color:var(--accent);font-weight:500;transition:gap .15s}
+.proj-link:hover{gap:.625rem}
+.proj-link svg{width:.875rem;height:.875rem}
+
+/* =====================================================================
+   CERTIFICATES
+===================================================================== */
+.certs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.25rem}
+.cert-card{background:var(--surface);border:1px solid var(--border-sub);border-radius:var(--radius);padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;transition:all .28s var(--ease-expo)}
+.cert-card:hover{border-color:var(--accent);box-shadow:var(--sh);transform:translateX(4px)}
+.cert-icon{width:2.5rem;height:2.5rem;flex-shrink:0;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:.625rem;display:flex;align-items:center;justify-content:center;font-size:1.125rem}
+.cert-title{font-size:.9rem;font-weight:600;color:var(--text-1);line-height:1.3;margin-bottom:.2rem}
+.cert-org{font-size:.75rem;color:var(--text-3)}
+
+/* =====================================================================
+   CREATOR SECTION — Fixed contrast
+===================================================================== */
+#creator{position:relative;overflow:hidden;padding:var(--section-py) 0;background:var(--bg)}
+.creator-inner{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;position:relative;z-index:1}
+/* Left panel: light bg with navy card */
+.creator-panel{background:linear-gradient(135deg,var(--navy-950) 0%,var(--navy-800) 60%,var(--navy-900) 100%);border-radius:var(--radius-xl);padding:3rem;position:relative;overflow:hidden}
+.creator-panel::before{content:'';position:absolute;top:-100px;right:-80px;width:300px;height:300px;background:var(--navy-600);filter:blur(100px);opacity:.3;border-radius:50%}
+.creator-panel::after{content:'';position:absolute;bottom:-60px;left:20%;width:200px;height:200px;background:var(--gold);filter:blur(120px);opacity:.08;border-radius:50%}
+.creator-label{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-m);font-size:.7rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;position:relative;z-index:1}
+.creator-label::before{content:'';width:1.5rem;height:1px;background:var(--gold)}
+.creator-title{font-family:var(--font-d);font-size:clamp(1.75rem,3.5vw,2.75rem);font-weight:600;line-height:1.15;letter-spacing:-.02em;color:#fff;margin-bottom:1.25rem;position:relative;z-index:1}
+.creator-title em{font-style:italic;color:var(--gold)}
+.creator-desc{font-size:.9375rem;color:rgba(255,255,255,.75);line-height:1.8;margin-bottom:2rem;position:relative;z-index:1}
+.creator-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:2rem;position:relative;z-index:1}
+.c-stat{text-align:center;padding:1rem;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);transition:all .28s var(--ease-expo)}
+.c-stat:hover{background:rgba(255,255,255,.14);border-color:var(--gold);transform:translateY(-2px)}
+.c-stat-val{font-family:var(--font-d);font-size:1.625rem;font-weight:600;color:#fff;line-height:1;margin-bottom:.25rem}
+.c-stat-lbl{font-size:.625rem;color:rgba(255,255,255,.5);letter-spacing:.12em;text-transform:uppercase}
+.creator-btns{display:flex;flex-wrap:wrap;gap:.75rem;position:relative;z-index:1}
+.btn-tiktok-w{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:600;padding:.6875rem 1.25rem;border-radius:var(--radius-sm);background:#fff;color:#111;transition:all .28s var(--ease-expo);letter-spacing:.01em}
+.btn-tiktok-w:hover{background:var(--gray-100);transform:translateY(-2px)}
+.btn-tiktok-w svg{width:1rem;height:1rem}
+.btn-fb-w{display:inline-flex;align-items:center;gap:.5rem;font-size:.875rem;font-weight:600;padding:.6875rem 1.25rem;border-radius:var(--radius-sm);background:#1877f2;color:#fff;transition:all .28s var(--ease-expo)}
+.btn-fb-w:hover{background:#1464cc;transform:translateY(-2px)}
+.btn-fb-w svg{width:1rem;height:1rem}
+/* Phone mockup right */
+.creator-phone-side{display:flex;justify-content:flex-end;align-items:center}
+.phone-mockup{width:220px;height:440px;background:#0a0a0a;border-radius:2.5rem;border:2px solid rgba(255,255,255,.08);box-shadow:0 0 0 4px rgba(255,255,255,.03),0 40px 80px rgba(0,0,0,.5);display:flex;flex-direction:column;overflow:hidden;position:relative}
+.phone-screen{flex:1;background:linear-gradient(160deg,#0d1b2e 0%,#1a3560 60%,#0f2448 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.75rem;padding:1.5rem}
+.phone-logo{font-size:2.25rem;margin-bottom:.25rem}
+.phone-user{font-size:.75rem;font-weight:600;color:rgba(255,255,255,.9);font-family:var(--font-m);letter-spacing:.05em}
+.phone-bio{font-size:.625rem;text-align:center;color:rgba(255,255,255,.5);line-height:1.6}
+.phone-stats-row{display:flex;justify-content:space-between;width:100%;padding:.75rem .5rem;gap:.5rem}
+.ph-stat{flex:1;text-align:center;background:rgba(255,255,255,.08);border-radius:.5rem;padding:.4rem .25rem}
+.ph-stat-v{font-family:var(--font-d);font-size:1rem;font-weight:600;color:#fff;line-height:1}
+.ph-stat-l{font-size:.55rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em}
+.phone-nav{height:3rem;background:#0a0a0a;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;gap:2rem;font-size:1rem}
+@media(max-width:768px){.creator-inner{grid-template-columns:1fr;gap:2.5rem}.creator-phone-side{justify-content:center}}
+
+/* =====================================================================
+   TESTIMONIALS
+===================================================================== */
+.testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.testi-card{background:var(--surface);border:1px solid var(--border-sub);border-radius:var(--radius-lg);padding:1.75rem;transition:all .28s var(--ease-expo)}
+.testi-card:hover{box-shadow:var(--sh);border-color:var(--border);transform:translateY(-3px)}
+.testi-q{font-family:var(--font-d);font-size:4rem;line-height:.5;color:var(--accent);opacity:.25;margin-bottom:1rem;display:block}
+.testi-text{font-size:.9375rem;color:var(--text-2);line-height:1.75;margin-bottom:1.5rem;font-style:italic}
+.testi-author{display:flex;align-items:center;gap:.875rem}
+.testi-avatar{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--accent-l);color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.875rem;flex-shrink:0}
+.testi-name{font-size:.875rem;font-weight:600;color:var(--text-1)}
+.testi-role{font-size:.75rem;color:var(--text-3)}
+.testi-stars{color:var(--gold);font-size:.75rem;letter-spacing:.1em;margin-bottom:.875rem}
+
+/* =====================================================================
+   FAQ
+===================================================================== */
+.faq-list{max-width:52rem;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--border-sub)}
+.faq-item:first-child{border-top:1px solid var(--border-sub)}
+.faq-q{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;padding:1.5rem 0;font-size:1rem;font-weight:500;color:var(--text-1);gap:1rem;cursor:pointer;transition:color .15s}
+.faq-q:hover{color:var(--accent)}
+.faq-chev{width:1.25rem;height:1.25rem;flex-shrink:0;color:var(--text-3);transition:transform .28s var(--ease-expo)}
+.faq-item.open .faq-chev{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease-expo)}
+.faq-item.open .faq-a{max-height:500px}
+.faq-a-inner{font-size:.9375rem;color:var(--text-2);line-height:1.8;padding-bottom:1.5rem}
+
+/* =====================================================================
+   CONTACT
+===================================================================== */
+.contact-grid{display:grid;grid-template-columns:5fr 4fr;gap:5rem;align-items:start}
+.cf{display:flex;flex-direction:column;gap:1.25rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-f{display:flex;flex-direction:column;gap:.4rem}
+.form-lbl{font-size:.8125rem;font-weight:500;color:var(--text-2);letter-spacing:.02em}
+.form-in,.form-ta{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.75rem 1rem;font-size:.9375rem;color:var(--text-1);outline:none;width:100%;transition:border-color .15s,box-shadow .15s}
+.form-in:focus,.form-ta:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-l)}
+.form-in::placeholder,.form-ta::placeholder{color:var(--text-3);font-size:.875rem}
+.form-ta{resize:vertical;min-height:130px}
+.btn-submit{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:.9375rem;font-weight:500;padding:.875rem 2rem;border-radius:var(--radius-sm);background:var(--navy-800);color:#fff;cursor:pointer;border:none;width:100%;transition:all .28s var(--ease-expo)}
+.btn-submit:hover{background:var(--navy-700);transform:translateY(-2px);box-shadow:var(--sh)}
+[data-theme="dark"] .btn-submit{background:var(--navy-500)}
+.btn-submit svg{width:1rem;height:1rem}
+.contact-info-title{font-family:var(--font-d);font-size:1.75rem;font-weight:600;color:var(--text-1);line-height:1.2;margin-bottom:.75rem}
+.contact-info-desc{font-size:.9375rem;color:var(--text-2);line-height:1.75;margin-bottom:1.5rem}
+/* Modern contact info cards */
+.ci-cards{display:flex;flex-direction:column;gap:1rem}
+.ci-card{display:flex;align-items:center;gap:1rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--border-sub);border-radius:var(--radius);cursor:pointer;transition:all .28s var(--ease-expo);position:relative;overflow:hidden;text-decoration:none;color:inherit}
+.ci-card:hover{border-color:var(--accent);box-shadow:var(--sh);transform:translateX(3px)}
+.ci-icon{width:2.5rem;height:2.5rem;flex-shrink:0;border-radius:.625rem;display:flex;align-items:center;justify-content:center}
+.ci-icon svg{width:1.125rem;height:1.125rem}
+.ci-icon-email{background:#eff6ff;color:#1d4ed8}
+.ci-icon-phone{background:#f0fdf4;color:#16a34a}
+.ci-icon-fb{background:#eff6ff;color:#1877f2}
+.ci-icon-map{background:#fff7ed;color:#ea580c}
+[data-theme="dark"] .ci-icon-email{background:rgba(29,78,216,.15);color:#93c5fd}
+[data-theme="dark"] .ci-icon-phone{background:rgba(22,163,74,.15);color:#86efac}
+[data-theme="dark"] .ci-icon-fb{background:rgba(24,119,242,.12);color:#6aa3f7}
+[data-theme="dark"] .ci-icon-map{background:rgba(234,88,12,.12);color:#fdba74}
+.ci-lbl{font-size:.6875rem;color:var(--text-3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.1rem}
+.ci-val{font-size:.875rem;color:var(--text-1);font-weight:500}
+.ci-copy-hint{position:absolute;right:1rem;font-size:.6875rem;color:var(--text-3);font-family:var(--font-m);opacity:0;transition:opacity .15s}
+.ci-card:hover .ci-copy-hint{opacity:1}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr;gap:2.5rem}.form-row{grid-template-columns:1fr}}
+
+/* =====================================================================
+   FOOTER
+===================================================================== */
+footer{background:var(--bg-subtle);border-top:1px solid var(--border-sub);padding:3rem 0 2rem}
+.footer-inner{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;flex-wrap:wrap}
+.footer-logo{font-family:var(--font-d);font-size:1.25rem;font-weight:600;color:var(--text-1)}
+.footer-logo span{color:var(--accent)}
+.footer-copy{font-size:.8125rem;color:var(--text-3);margin-top:.25rem}
+.footer-social{display:flex;gap:.5rem}
+.footer-sb{display:flex;align-items:center;justify-content:center;width:2.25rem;height:2.25rem;border-radius:var(--radius-sm);border:1px solid var(--border);color:var(--text-2);transition:all .15s;background:var(--surface)}
+.footer-sb:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-l)}
+.footer-sb svg{width:1rem;height:1rem}
+
+/* =====================================================================
+   BACK TO TOP
+===================================================================== */
+#back-to-top{position:fixed;bottom:2rem;right:2rem;width:2.75rem;height:2.75rem;border-radius:var(--radius-sm);background:var(--navy-800);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:var(--sh-lg);opacity:0;visibility:hidden;transform:translateY(12px);transition:all .28s var(--ease-expo);z-index:100}
+#back-to-top.vis{opacity:1;visibility:visible;transform:none}
+#back-to-top:hover{background:var(--navy-700);transform:translateY(-2px)}
+[data-theme="dark"] #back-to-top{background:var(--navy-500)}
+#back-to-top svg{width:1rem;height:1rem}
+
+/* =====================================================================
+   TOAST
+===================================================================== */
+.toast{position:fixed;bottom:5.5rem;left:50%;transform:translateX(-50%) translateY(100px);background:var(--navy-900);color:#fff;padding:.75rem 1.5rem;border-radius:var(--radius);font-size:.875rem;box-shadow:var(--sh-lg);z-index:9990;transition:transform .28s var(--ease-expo);pointer-events:none;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+/* =====================================================================
+   MISC
+===================================================================== */
+@media(max-width:480px){:root{--section-py:4.5rem}.projects-grid,.skills-grid,.certs-grid{grid-template-columns:1fr}.creator-stats{gap:.75rem}}
+</style>
+</head>
+<body>
+
+<!-- Loading -->
+<div id="loading">
+  <div class="load-mono">HMĐ<span>.</span></div>
+  <div class="load-bar-w"><div class="load-bar"></div></div>
+</div>
+
+<!-- Scroll progress -->
+<div id="scroll-progress"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Edit mode notification bar -->
+<div id="edit-bar">
+  ✏️ &nbsp;<strong>Chế độ chỉnh sửa đang bật</strong> — Nhấn vào bất kỳ text nào để sửa trực tiếp
+  <button class="edit-bar-btn" onclick="saveEdits()">💾 Lưu thay đổi</button>
+  <button class="edit-bar-btn" onclick="toggleEditMode()">✕ Thoát</button>
+</div>
+
+<!-- Edit toggle button -->
+<button id="edit-toggle" onclick="toggleEditMode()">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+  <span id="edit-btn-label">Chỉnh sửa trang</span>
+</button>
+
+<!-- =====================================================================
+     NAVBAR
+===================================================================== -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Hoàng Mạnh <span>Đạt</span></a>
+      <div class="nav-links">
+        <a href="#about" class="nav-link">Giới thiệu</a>
+        <a href="#skills" class="nav-link">Kỹ năng</a>
+        <a href="#education" class="nav-link">Học vấn</a>
+        <a href="#projects" class="nav-link">Dự án</a>
+        <a href="#creator" class="nav-link">Creator</a>
+        <a href="#contact" class="nav-link">Liên hệ</a>
+      </div>
+      <div class="nav-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <a href="#contact" class="btn-nav-cta">Liên hệ ngay</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#about" class="mobile-menu-link" data-close>Giới thiệu</a>
+  <a href="#skills" class="mobile-menu-link" data-close>Kỹ năng</a>
+  <a href="#education" class="mobile-menu-link" data-close>Học vấn</a>
+  <a href="#projects" class="mobile-menu-link" data-close>Dự án</a>
+  <a href="#creator" class="mobile-menu-link" data-close>Creator</a>
+  <a href="#certificates" class="mobile-menu-link" data-close>Chứng chỉ</a>
+  <a href="#contact" class="mobile-menu-link" data-close>Liên hệ</a>
+</div>
+
+<!-- =====================================================================
+     HERO
+===================================================================== -->
+<section id="hero">
+  <div class="hero-bg">
+    <div class="hbc hbc1"></div>
+    <div class="hbc hbc2"></div>
+    <div class="hero-grid"></div>
+  </div>
+  <div class="container">
+    <div class="hero-inner">
+      <!-- Text -->
+      <div>
+        <div class="hero-eyebrow">Portfolio &amp; CV Online</div>
+        <h1 class="hero-name">
+          <span class="first-name" id="e-firstname">Hoàng Mạnh</span>
+          <span class="last-name" id="e-lastname">Đạt</span>
+        </h1>
+        <p class="hero-title" id="e-hero-title">Sinh viên năm 3 — Trường Đại học Luật Hà Nội</p>
+        <p class="hero-desc" id="e-hero-desc">Đam mê học hỏi, tìm hiểu pháp lí và thám phá công nghệ.</p>
+        <div class="hero-actions">
+          <!-- Download CV — link to your actual CV file -->
+          <a href="cv-hoang-manh-dat.pdf" class="btn-primary" id="cv-download-btn" download="CV_HoangManhDat.pdf">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Tải CV
+          </a>
+          <a href="#contact" class="btn-secondary">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Liên hệ
+          </a>
+        </div>
+        <!-- Stats — click to edit in edit mode -->
+        <div class="hero-stats">
+          <div class="stat-editable" onclick="editStat(this,'Số năm học tập')">
+            <span class="stat-edit-hint">✏️ sửa</span>
+            <div class="stat-val" id="stat-1">3+</div>
+            <div class="stat-lbl" id="stat-1-lbl">Năm học tập</div>
+          </div>
+          <div class="stat-editable" onclick="editStat(this,'Số dự án')">
+            <span class="stat-edit-hint">✏️ sửa</span>
+            <div class="stat-val" id="stat-2">10+</div>
+            <div class="stat-lbl" id="stat-2-lbl">Dự án</div>
+          </div>
+          <div class="stat-editable" onclick="editStat(this,'Followers')">
+            <span class="stat-edit-hint">✏️ sửa</span>
+            <div class="stat-val" id="stat-3">5K+</div>
+            <div class="stat-lbl" id="stat-3-lbl">Followers</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avatar -->
+      <div class="hero-visual reveal d2">
+        <div class="hero-avatar-wrap">
+          <div class="hero-avatar-bg"></div>
+          <div class="hero-avatar-img" id="avatar-img-wrap">
+            <!--
+              *** ĐỂ THAY ẢNH: bật chế độ chỉnh sửa → nhấn vào vùng ảnh ***
+              Hoặc thay thẻ này bằng: <img src="your-photo.jpg" alt="Hoàng Mạnh Đạt"/>
+            -->
+            <div class="avatar-placeholder" id="avatar-placeholder">
+              <span class="avatar-placeholder-note">// click để thay ảnh</span>
+            </div>
+          </div>
+
+          <!-- Hidden file input for avatar upload -->
+          <div id="avatar-upload-zone" onclick="document.getElementById('avatar-file-input').click()">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Tải ảnh lên</span>
+            <span style="font-size:.7rem;opacity:.7">JPG, PNG · tối đa 5MB</span>
+          </div>
+          <input type="file" id="avatar-file-input" accept="image/*" onchange="handleAvatarUpload(event)"/>
+
+          <div class="hero-avail">
+            <div class="avail-dot"></div>
+            <span id="e-avail">Đang tìm kiếm cơ hội</span>
+          </div>
+          <div class="hero-badge">
+            <div class="hero-badge-icon">⚖️</div>
+            <div>
+              <div class="hero-badge-title" id="e-badge-title">Trường Đại học Luật Hà Nội</div>
+              <div class="hero-badge-sub" id="e-badge-sub">Sinh viên năm 3 · K48</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     ABOUT
+===================================================================== -->
+<section id="about" class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Giới thiệu</div>
+      <h2 class="section-title">Về bản thân tôi</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p id="e-about-1">
+          Xin chào! Tôi là <strong>Hoàng Mạnh Đạt</strong> — sinh viên năm 3 chuyên ngành Luật tại
+          Trường Đại học Luật Hà Nội. Tôi có niềm đam mê đặc biệt với việc ứng dụng công nghệ vào
+          lĩnh vực pháp lý và truyền thông kiến thức pháp luật đến cộng đồng.
+        </p>
+        <p id="e-about-2">
+          Ngoài việc học tập tại trường, tôi tích cực tham gia các hoạt động nghiên cứu khoa học,
+          xây dựng nội dung pháp luật trên nền tảng số và phát triển kỹ năng lập trình frontend.
+          Tôi tin rằng sự giao thoa giữa luật học và công nghệ sẽ tạo ra những giá trị to lớn
+          cho xã hội.
+        </p>
+        <p id="e-about-3">
+          Mục tiêu của tôi là trở thành một luật sư chuyên nghiệp đồng thời xây dựng nền tảng
+          truyền thông pháp lý mạnh mẽ, giúp người dân hiểu và tiếp cận pháp luật dễ dàng hơn
+          trong kỷ nguyên số.
+        </p>
+        <div class="divider"></div>
+        <!-- Modern contact cards in About -->
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="cc-icon cc-icon-location">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><div class="cc-label">Địa chỉ</div><div class="cc-value" id="e-location">Hà Nội, Việt Nam</div></div>
+          </div>
+          <div class="contact-card" style="cursor:pointer" onclick="copyText('Hoangmanhdatofficial@gmail.com','Email đã copy!')">
+            <div class="cc-icon cc-icon-email">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div><div class="cc-label">Email</div><div class="cc-value" id="e-email">Hoangmanhdatofficial@gmail.com</div></div>
+          </div>
+          <div class="contact-card" style="cursor:pointer" onclick="copyText('0332189239','Số điện thoại đã copy!')">
+            <div class="cc-icon cc-icon-phone">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.72 17z"/></svg>
+            </div>
+            <div><div class="cc-label">Điện thoại</div><div class="cc-value" id="e-phone">0332 189 239</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlights — expandable -->
+      <div class="about-highlights reveal d2">
+        <div class="about-hi">
+          <div class="about-hi-header" onclick="toggleHi(this)">
+            <div class="about-hi-icon">⚖️</div>
+            <div class="about-hi-title" id="e-hi-1-title">Kiến thức pháp luật</div>
+            <svg class="about-hi-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="about-hi-body">
+            <div class="about-hi-content" id="e-hi-1-body">Chuyên môn Luật Dân sự, Hành chính, Thương mại. Tham gia moot court và nghiên cứu khoa học cấp trường. GPA đạt loại Khá–Giỏi.</div>
+          </div>
+        </div>
+        <div class="about-hi">
+          <div class="about-hi-header" onclick="toggleHi(this)">
+            <div class="about-hi-icon">💻</div>
+            <div class="about-hi-title" id="e-hi-2-title">Kỹ năng lập trình</div>
+            <svg class="about-hi-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="about-hi-body">
+            <div class="about-hi-content" id="e-hi-2-body">Frontend Development: HTML, CSS, JavaScript. Xây dựng website portfolio, landing page và các dự án web cá nhân.</div>
+          </div>
+        </div>
+        <div class="about-hi">
+          <div class="about-hi-header" onclick="toggleHi(this)">
+            <div class="about-hi-icon">📱</div>
+            <div class="about-hi-title" id="e-hi-3-title">Content Creator</div>
+            <svg class="about-hi-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="about-hi-body">
+            <div class="about-hi-content" id="e-hi-3-body">TikTok pháp luật, video ngắn giáo dục. Hơn 5.000 followers và 100K+ lượt xem. Truyền đạt kiến thức pháp lý dễ hiểu.</div>
+          </div>
+        </div>
+        <div class="about-hi">
+          <div class="about-hi-header" onclick="toggleHi(this)">
+            <div class="about-hi-icon">🔬</div>
+            <div class="about-hi-title" id="e-hi-4-title">Nghiên cứu khoa học</div>
+            <svg class="about-hi-chevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="about-hi-body">
+            <div class="about-hi-content" id="e-hi-4-body">Tham gia NCKH cấp trường, viết bài pháp lý và tổ chức hội thảo pháp luật. Nghiên cứu về Luật thương mại điện tử.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     SKILLS
+===================================================================== -->
+<section id="skills" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Kỹ năng</div>
+      <h2 class="section-title">Năng lực &amp; Kỹ năng</h2>
+      <p class="section-sub" id="e-skills-sub">Tổng hợp các kỹ năng chuyên môn, kỹ thuật và mềm đã tích lũy.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cat reveal">
+        <div class="skill-cat-header"><div class="skill-cat-icon">⚖️</div><div class="skill-cat-title">Kỹ năng Pháp lý</div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name">Luật Dân sự</span><span class="skill-pct">85%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:.85"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name">Luật Hành chính</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:.80"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name">Luật Thương mại</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:.75"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name">Luật Hình sự</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:.70"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name">Nghiên cứu văn bản pháp luật</span><span class="skill-pct">78%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:.78"></div></div></div>
+      </div>
+      <div class="skill-cat reveal d1">
+        <div class="skill-cat-header"><div class="skill-cat-icon">💻</div><div class="skill-cat-title">Kỹ năng Công nghệ</div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name">HTML / CSS</span><span class="skill-pct">80%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:.80"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name">JavaScript</span><span class="skill-pct">65%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:.65"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name">Microsoft Office</span><span class="skill-pct">88%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:.88"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name">Canva / Design</span><span class="skill-pct">75%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:.75"></div></div></div>
+        <div class="skill-item"><div class="skill-hd"><span class="skill-name">Video Editing</span><span class="skill-pct">70%</span></div><div class="skill-bar"><div class="skill-fill" style="--w:.70"></div></div></div>
+      </div>
+      <div class="skill-cat reveal d2">
+        <div class="skill-cat-header"><div class="skill-cat-icon">🌟</div><div class="skill-cat-title">Kỹ năng Mềm</div></div>
+        <div class="soft-chips">
+          <span class="soft-chip">Thuyết trình</span><span class="soft-chip">Phân tích vấn đề</span>
+          <span class="soft-chip">Làm việc nhóm</span><span class="soft-chip">Tư duy phản biện</span>
+          <span class="soft-chip">Viết lách</span><span class="soft-chip">Quản lý thời gian</span>
+          <span class="soft-chip">Sáng tạo nội dung</span><span class="soft-chip">Lãnh đạo</span>
+          <span class="soft-chip">Đàm phán</span><span class="soft-chip">Nghiên cứu</span>
+          <span class="soft-chip">Giao tiếp</span><span class="soft-chip">Tiếng Anh B1</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     EDUCATION
+===================================================================== -->
+<section id="education" class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Học vấn</div>
+      <h2 class="section-title">Hành trình học tập</h2>
+      <p class="section-sub">Quá trình học tập và phát triển bản thân qua các năm.</p>
+    </div>
+    <div class="edu-grid">
+      <!-- Left: education timeline -->
+      <div class="reveal">
+        <div class="timeline">
+          <!-- Item 1 — click to expand -->
+          <div class="tl-item" onclick="toggleTl(this)">
+            <div class="tl-dot"></div>
+            <div class="tl-period" id="e-edu1-period">2022 — Hiện tại</div>
+            <div class="tl-title" id="e-edu1-title">Cử nhân Luật</div>
+            <div class="tl-org" id="e-edu1-org">Trường Đại học Luật Hà Nội</div>
+            <div class="tl-summary" id="e-edu1-sum">Theo học chương trình Cử nhân Luật tại một trong những trường luật hàng đầu Việt Nam.</div>
+            <div class="tl-detail">
+              <div class="tl-detail-inner" id="e-edu1-detail">
+                Tham gia nghiên cứu khoa học, moot court, và các câu lạc bộ học thuật. GPA đạt loại Khá–Giỏi trong suốt quá trình học. Các môn chuyên sâu: Luật Dân sự, Luật Thương mại, Luật Hành chính, Tố tụng dân sự.
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Luật Dân sự</span><span class="tl-tag">Luật Thương mại</span>
+                <span class="tl-tag">NCKH</span><span class="tl-tag">Moot Court</span>
+              </div>
+            </div>
+            <div class="tl-expand-hint">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              Nhấn để xem chi tiết
+            </div>
+          </div>
+
+          <div class="tl-item" onclick="toggleTl(this)">
+            <div class="tl-dot"></div>
+            <div class="tl-period" id="e-edu2-period">2019 — 2022</div>
+            <div class="tl-title" id="e-edu2-title">Trung học Phổ thông</div>
+            <div class="tl-org" id="e-edu2-org">Trường THPT (Hà Nội)</div>
+            <div class="tl-summary" id="e-edu2-sum">Tốt nghiệp THPT với kết quả xuất sắc. Đạt điểm chuẩn vào Trường Đại học Luật Hà Nội.</div>
+            <div class="tl-detail">
+              <div class="tl-detail-inner" id="e-edu2-detail">
+                Tích cực tham gia các hoạt động đoàn, hội và nghiên cứu. Đạt giải trong các kỳ thi học sinh giỏi và hoạt động văn nghệ, thể thao cấp trường.
+              </div>
+              <div class="tl-tags">
+                <span class="tl-tag">Tốt nghiệp xuất sắc</span><span class="tl-tag">Hoạt động Đoàn</span>
+              </div>
+            </div>
+            <div class="tl-expand-hint">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              Nhấn để xem chi tiết
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: extracurricular -->
+      <div class="reveal d2">
+        <div class="section-label" style="margin-bottom:1.5rem">Hoạt động &amp; Ngoại khóa</div>
+        <div class="timeline">
+          <div class="tl-item" onclick="toggleTl(this)">
+            <div class="tl-dot"></div>
+            <div class="tl-period">2023 — Hiện tại</div>
+            <div class="tl-title" id="e-act1-title">Thành viên CLB Pháp lý</div>
+            <div class="tl-org" id="e-act1-org">Trường Đại học Luật Hà Nội</div>
+            <div class="tl-summary" id="e-act1-sum">Tham gia tổ chức hội thảo, nghiên cứu và tư vấn pháp luật miễn phí cho sinh viên.</div>
+            <div class="tl-detail">
+              <div class="tl-detail-inner" id="e-act1-detail">
+                Phụ trách mảng truyền thông và sự kiện. Tổ chức hơn 5 hội thảo pháp luật, tiếp cận 200+ sinh viên mỗi học kỳ.
+              </div>
+            </div>
+            <div class="tl-expand-hint">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              Nhấn để xem chi tiết
+            </div>
+          </div>
+
+          <div class="tl-item" onclick="toggleTl(this)">
+            <div class="tl-dot"></div>
+            <div class="tl-period">2023 — Hiện tại</div>
+            <div class="tl-title" id="e-act2-title">TikTok Legal Creator</div>
+            <div class="tl-org" id="e-act2-org">@hoangmanhdatofficial</div>
+            <div class="tl-summary" id="e-act2-sum">Xây dựng kênh TikTok chia sẻ kiến thức pháp luật phổ thông, tiếp cận hơn 5.000 người xem.</div>
+            <div class="tl-detail">
+              <div class="tl-detail-inner" id="e-act2-detail">
+                Sản xuất 50+ video pháp luật ngắn, đạt 100K+ lượt xem tổng. Chủ đề: quyền người tiêu dùng, luật lao động, pháp luật hôn nhân gia đình.
+              </div>
+            </div>
+            <div class="tl-expand-hint">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+              Nhấn để xem chi tiết
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     PROJECTS
+===================================================================== -->
+<section id="projects" class="section">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Dự án</div>
+      <h2 class="section-title">Dự án &amp; Công trình</h2>
+      <p class="section-sub">Các dự án, công trình nghiên cứu và sản phẩm cá nhân đã thực hiện.</p>
+    </div>
+    <div class="projects-grid">
+      <div class="proj-card reveal">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#0c2245,#1a4a8a)">⚖️</div>
+        <div class="proj-body">
+          <div class="proj-label">Nghiên cứu khoa học</div>
+          <h3 class="proj-title">Bảo vệ quyền người tiêu dùng trong TMĐT</h3>
+          <p class="proj-desc">Đề tài NCKH cấp trường về thực trạng và giải pháp hoàn thiện pháp luật bảo vệ quyền người tiêu dùng trong thương mại điện tử tại Việt Nam.</p>
+          <div class="proj-footer">
+            <div class="proj-tags"><span class="proj-tag">Pháp luật</span><span class="proj-tag">E-commerce</span><span class="proj-tag">NCKH</span></div>
+            <a href="#" class="proj-link">Xem <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card reveal d1">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#1a1a2e,#16213e)">📱</div>
+        <div class="proj-body">
+          <div class="proj-label">Content Creation</div>
+          <h3 class="proj-title">Kênh TikTok Pháp luật</h3>
+          <p class="proj-desc">Xây dựng và phát triển kênh TikTok chuyên chia sẻ kiến thức pháp luật dễ hiểu, gần gũi. Đã đạt hơn 5.000 lượt theo dõi và nhiều video viral.</p>
+          <div class="proj-footer">
+            <div class="proj-tags"><span class="proj-tag">TikTok</span><span class="proj-tag">Legal</span><span class="proj-tag">Creator</span></div>
+            <a href="#creator" class="proj-link">Xem <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card reveal d2">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#071428,#123569)">💻</div>
+        <div class="proj-body">
+          <div class="proj-label">Web Development</div>
+          <h3 class="proj-title">CV / Portfolio cá nhân</h3>
+          <p class="proj-desc">Website CV và portfolio cá nhân với thiết kế hiện đại, responsive, tối ưu SEO. Xây dựng bằng HTML, CSS, JavaScript thuần với animations mượt mà.</p>
+          <div class="proj-footer">
+            <div class="proj-tags"><span class="proj-tag">HTML</span><span class="proj-tag">CSS</span><span class="proj-tag">JS</span></div>
+            <a href="#" class="proj-link">Live <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg></a>
+          </div>
+        </div>
+      </div>
+      <div class="proj-card reveal d3">
+        <div class="proj-thumb" style="background:linear-gradient(135deg,#1a3560,#2a5298)">📝</div>
+        <div class="proj-body">
+          <div class="proj-label">Blog &amp; Viết lách</div>
+          <h3 class="proj-title">Legal Blog — Góc nhìn pháp lý</h3>
+          <p class="proj-desc">Series bài viết phân tích các vấn đề pháp lý thời sự, hướng dẫn pháp luật thực tiễn và chia sẻ kinh nghiệm học luật dành cho sinh viên.</p>
+          <div class="proj-footer">
+            <div class="proj-tags"><span class="proj-tag">Blog</span><span class="proj-tag">Pháp lý</span><span class="proj-tag">SEO</span></div>
+            <a href="#" class="proj-link">Đọc <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CERTIFICATES
+===================================================================== -->
+<section id="certificates" class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Chứng chỉ</div>
+      <h2 class="section-title">Thành tích &amp; Chứng chỉ</h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal"><div class="cert-icon">🏆</div><div><div class="cert-title">Chứng chỉ Ngoại ngữ B1</div><div class="cert-org">Tiếng Anh — ĐHNN Hà Nội · 2023</div></div></div>
+      <div class="cert-card reveal d1"><div class="cert-icon">📜</div><div><div class="cert-title">Nghiên cứu Khoa học Sinh viên</div><div class="cert-org">Giải Ba — Trường ĐH Luật HN · 2024</div></div></div>
+      <div class="cert-card reveal d2"><div class="cert-icon">🎖️</div><div><div class="cert-title">Tin học Văn phòng</div><div class="cert-org">MOS / IC3 · 2023</div></div></div>
+      <div class="cert-card reveal d3"><div class="cert-icon">⭐</div><div><div class="cert-title">Kỹ năng Thuyết trình &amp; MC</div><div class="cert-org">CLB Kỹ năng mềm — 2023</div></div></div>
+      <div class="cert-card reveal"><div class="cert-icon">🌐</div><div><div class="cert-title">Digital Marketing Cơ bản</div><div class="cert-org">Google Digital Garage · 2024</div></div></div>
+      <div class="cert-card reveal d1"><div class="cert-icon">🎓</div><div><div class="cert-title">Sinh viên Giỏi 2022–2023</div><div class="cert-org">Trường Đại học Luật Hà Nội</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CREATOR — Fixed visibility
+===================================================================== -->
+<section id="creator" class="section">
+  <div class="container">
+    <div class="creator-inner">
+      <!-- Left: dark card -->
+      <div class="creator-panel reveal">
+        <div class="creator-label">TikTok &amp; Creator</div>
+        <h2 class="creator-title">Pháp luật —<br/><em>dễ hiểu, gần gũi hơn.</em></h2>
+        <p class="creator-desc" id="e-creator-desc">
+          Tôi tin rằng mọi người đều xứng đáng được hiểu pháp luật. Kênh TikTok của tôi
+          biến những điều khoản phức tạp thành những video ngắn gọn, thú vị và dễ nhớ.
+        </p>
+        <div class="creator-stats">
+          <div class="c-stat"><div class="c-stat-val">5K+</div><div class="c-stat-lbl">Followers</div></div>
+          <div class="c-stat"><div class="c-stat-val">50+</div><div class="c-stat-lbl">Videos</div></div>
+          <div class="c-stat"><div class="c-stat-val">100K+</div><div class="c-stat-lbl">Lượt xem</div></div>
+        </div>
+        <div class="creator-btns">
+          <a href="#" class="btn-tiktok-w" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34l.01-8.55a8.27 8.27 0 004.85 1.56V4.87a4.85 4.85 0 01-1.09-.18z"/></svg>
+            TikTok của tôi
+          </a>
+          <a href="https://www.facebook.com/hoang.at.578508/" class="btn-fb-w" target="_blank" rel="noopener">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            Facebook
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: phone mockup -->
+      <div class="creator-phone-side reveal d2">
+        <div class="phone-mockup">
+          <div class="phone-screen">
+            <div class="phone-logo">🎵</div>
+            <div class="phone-user">@HoangManhDat</div>
+            <div class="phone-bio">Luật sư tương lai<br/>chia sẻ pháp luật<br/>cho mọi người 🇻🇳⚖️</div>
+            <div class="phone-stats-row">
+              <div class="ph-stat"><div class="ph-stat-v">5.2K</div><div class="ph-stat-l">Followers</div></div>
+              <div class="ph-stat"><div class="ph-stat-v">50+</div><div class="ph-stat-l">Videos</div></div>
+              <div class="ph-stat"><div class="ph-stat-v">100K</div><div class="ph-stat-l">Views</div></div>
+            </div>
+          </div>
+          <div class="phone-nav">
+            <span style="opacity:.35">🏠</span>
+            <span style="opacity:.35">🔍</span>
+            <span style="background:var(--navy-600);padding:2px 9px;border-radius:4px;font-size:.8rem">➕</span>
+            <span style="opacity:.35">📩</span>
+            <span>👤</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     TESTIMONIALS
+===================================================================== -->
+<section id="testimonials" class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;max-width:48rem;margin-left:auto;margin-right:auto">
+      <div class="section-label">Nhận xét</div>
+      <h2 class="section-title">Những gì mọi người nói</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <span class="testi-q">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Đạt là một sinh viên chăm chỉ, có tư duy phân tích pháp luật sắc bén. Đặc biệt ấn tượng với cách bạn truyền đạt kiến thức pháp lý một cách dễ hiểu và gần gũi với cộng đồng.</p>
+        <div class="testi-author"><div class="testi-avatar">GV</div><div><div class="testi-name">Giảng viên hướng dẫn NCKH</div><div class="testi-role">Trường Đại học Luật Hà Nội</div></div></div>
+      </div>
+      <div class="testi-card reveal d1">
+        <span class="testi-q">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Xem kênh TikTok của Đạt, tôi mới hiểu được nhiều vấn đề pháp lý trong cuộc sống. Nội dung rất thực tế, dễ tiếp thu và luôn được cập nhật kịp thời.</p>
+        <div class="testi-author"><div class="testi-avatar">NT</div><div><div class="testi-name">Nguyễn Thảo</div><div class="testi-role">Người xem TikTok · Hà Nội</div></div></div>
+      </div>
+      <div class="testi-card reveal d2">
+        <span class="testi-q">"</span>
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Là bạn học cùng lớp, tôi luôn ngưỡng mộ khả năng làm việc đa nhiệm của Đạt — vừa học tốt, vừa làm content, vừa code. Thực sự là tấm gương học tập.</p>
+        <div class="testi-author"><div class="testi-avatar">MH</div><div><div class="testi-name">Minh Hoàng</div><div class="testi-role">Bạn học · ĐH Luật Hà Nội</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     FAQ
+===================================================================== -->
+<section id="faq" class="section">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center;max-width:48rem;margin-left:auto;margin-right:auto">
+      <div class="section-label">FAQ</div>
+      <h2 class="section-title">Câu hỏi thường gặp</h2>
+    </div>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q">Bạn đang tìm kiếm cơ hội gì?<svg class="faq-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">Tôi đang tìm kiếm cơ hội thực tập tại các văn phòng luật, công ty luật, hoặc các tổ chức phi lợi nhuận về pháp lý. Ngoài ra tôi cũng mở cửa với cơ hội hợp tác về content pháp luật và phát triển web.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Trình độ tiếng Anh của bạn như thế nào?<svg class="faq-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">Tôi đã đạt chứng chỉ Tiếng Anh B1 và đang tiếp tục học lên B2. Có thể đọc hiểu văn bản pháp luật tiếng Anh, giao tiếp cơ bản và viết email chuyên nghiệp.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Bạn có nhận làm freelance không?<svg class="faq-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">Có! Tôi nhận viết bài pháp lý, tư vấn sơ bộ, tạo nội dung pháp luật cho doanh nghiệp và thiết kế website cơ bản. Hãy liên hệ qua form bên dưới để trao đổi thêm.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Tại sao vừa học luật vừa làm content creator?<svg class="faq-chev" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-a"><div class="faq-a-inner">TikTok là nền tảng tuyệt vời để truyền đạt kiến thức pháp lý ngắn gọn, dễ hiểu. Điều này cũng giúp tôi củng cố kiến thức, phát triển kỹ năng giao tiếp và xây dựng thương hiệu cá nhân song song với việc học.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =====================================================================
+     CONTACT — form sends real email via EmailJS
+===================================================================== -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="section-label">Liên hệ</div>
+      <h2 class="section-title">Kết nối với tôi</h2>
+      <p class="section-sub">Sẵn sàng hợp tác, tư vấn hay chỉ đơn giản là nói chuyện. Hãy liên hệ!</p>
+    </div>
+    <div class="contact-grid">
+      <!-- Form -->
+      <div class="reveal">
+        <form class="cf" id="contact-form" onsubmit="sendEmail(event)">
+          <div class="form-row">
+            <div class="form-f">
+              <label class="form-lbl">Họ và tên</label>
+              <input class="form-in" type="text" name="from_name" placeholder="Nguyễn Văn A" required/>
+            </div>
+            <div class="form-f">
+              <label class="form-lbl">Email của bạn</label>
+              <input class="form-in" type="email" name="from_email" placeholder="email@example.com" required/>
+            </div>
+          </div>
+          <div class="form-f">
+            <label class="form-lbl">Chủ đề</label>
+            <input class="form-in" type="text" name="subject" placeholder="Hợp tác / Thực tập / Tư vấn..." required/>
+          </div>
+          <div class="form-f">
+            <label class="form-lbl">Tin nhắn</label>
+            <textarea class="form-ta" name="message" placeholder="Nội dung bạn muốn chia sẻ..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit" id="submit-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <span id="submit-text">Gửi tin nhắn</span>
+          </button>
+          <!-- EmailJS setup note -->
+          <p style="font-size:.75rem;color:var(--text-3);margin-top:.5rem;text-align:center">
+            💡 Để gửi email thật: cài đặt <a href="https://emailjs.com" target="_blank" style="color:var(--accent)">EmailJS</a> và thay <code style="font-family:var(--font-m);font-size:.7rem">YOUR_SERVICE_ID</code>, <code style="font-family:var(--font-m);font-size:.7rem">YOUR_TEMPLATE_ID</code>, <code style="font-family:var(--font-m);font-size:.7rem">YOUR_PUBLIC_KEY</code> trong phần JS bên dưới.
+          </p>
+        </form>
+      </div>
+
+      <!-- Contact info -->
+      <div class="reveal d2">
+        <h3 class="contact-info-title">Thông tin<br/>liên hệ</h3>
+        <p class="contact-info-desc">Tôi luôn sẵn sàng lắng nghe và kết nối. Phản hồi thường trong vòng 24 giờ.</p>
+
+        <div class="ci-cards">
+          <div class="ci-card" onclick="copyText('Hoangmanhdatofficial@gmail.com','✅ Email đã copy!')">
+            <div class="ci-icon ci-icon-email">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            </div>
+            <div><div class="ci-lbl">Email</div><div class="ci-val" id="e-contact-email">Hoangmanhdatofficial@gmail.com</div></div>
+            <span class="ci-copy-hint">copy →</span>
+          </div>
+
+          <div class="ci-card" onclick="copyText('0332189239','✅ Số điện thoại đã copy!')">
+            <div class="ci-icon ci-icon-phone">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.25h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.91a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.72 17z"/></svg>
+            </div>
+            <div><div class="ci-lbl">Điện thoại</div><div class="ci-val" id="e-contact-phone">0332 189 239</div></div>
+            <span class="ci-copy-hint">copy →</span>
+          </div>
+
+          <a href="https://www.facebook.com/hoang.at.578508/" class="ci-card" target="_blank" rel="noopener">
+            <div class="ci-icon ci-icon-fb">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </div>
+            <div><div class="ci-lbl">Facebook</div><div class="ci-val">Hoàng Mạnh Đạt</div></div>
+            <span class="ci-copy-hint">mở →</span>
+          </a>
+
+          <div class="ci-card" style="cursor:default">
+            <div class="ci-icon ci-icon-map">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div><div class="ci-lbl">Địa chỉ</div><div class="ci-val">Hà Nội, Việt Nam</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Hoàng Mạnh <span>Đạt</span></div>
+        <div class="footer-copy">© 2025 Hoàng Mạnh Đạt. All rights reserved.</div>
+      </div>
+      <div class="footer-social">
+        <a href="https://www.facebook.com/hoang.at.578508/" class="footer-sb" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" class="footer-sb" aria-label="TikTok">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34l.01-8.55a8.27 8.27 0 004.85 1.56V4.87a4.85 4.85 0 01-1.09-.18z"/></svg>
+        </a>
+        <a href="mailto:Hoangmanhdatofficial@gmail.com" class="footer-sb" aria-label="Email">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="back-to-top" aria-label="Back to top" onclick="scrollTo({top:0,behavior:'smooth'})">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="18 15 12 9 6 15"/></svg>
+</button>
+
+<!-- =====================================================================
+     JAVASCRIPT
+===================================================================== -->
+<script>
+// ── LOADING ──────────────────────────────────────────────────
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loading').classList.add('hidden'),1600));
+
+// ── THEME ────────────────────────────────────────────────────
+const html=document.documentElement;
+const saved=localStorage.getItem('theme')||'light';
+html.setAttribute('data-theme',saved);
+document.getElementById('theme-toggle').addEventListener('click',()=>{
+  const next=html.getAttribute('data-theme')==='light'?'dark':'light';
+  html.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+});
+
+// ── NAVBAR ────────────────────────────────────────────────────
+const navbar=document.getElementById('navbar');
+window.addEventListener('scroll',()=>navbar.classList.toggle('scrolled',scrollY>20),{passive:true});
+
+// ── SCROLL PROGRESS ───────────────────────────────────────────
+const prog=document.getElementById('scroll-progress');
+window.addEventListener('scroll',()=>{
+  prog.style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%';
+},{passive:true});
+
+// ── BACK TO TOP ───────────────────────────────────────────────
+const btt=document.getElementById('back-to-top');
+window.addEventListener('scroll',()=>btt.classList.toggle('vis',scrollY>400),{passive:true});
+
+// ── HAMBURGER ─────────────────────────────────────────────────
+const ham=document.getElementById('hamburger'),mm=document.getElementById('mobile-menu');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');mm.classList.toggle('open');
+  document.body.style.overflow=mm.classList.contains('open')?'hidden':'';
+});
+document.querySelectorAll('[data-close]').forEach(l=>l.addEventListener('click',()=>{
+  ham.classList.remove('open');mm.classList.remove('open');document.body.style.overflow='';
+}));
+
+// ── REVEAL ────────────────────────────────────────────────────
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');ro.unobserve(e.target)}}),{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// ── SKILL BARS ────────────────────────────────────────────────
+const so=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){
+    const f=e.target,w=parseFloat(f.style.getPropertyValue('--w')||.7);
+    setTimeout(()=>f.style.transform=`scaleX(${w})`,200);
+    so.unobserve(f);
+  }
+}),{threshold:.2});
+document.querySelectorAll('.skill-fill').forEach(b=>so.observe(b));
+
+// ── FAQ ───────────────────────────────────────────────────────
+document.querySelectorAll('.faq-q').forEach(btn=>btn.addEventListener('click',()=>{
+  const item=btn.closest('.faq-item'),open=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(i=>i.classList.remove('open'));
+  if(!open)item.classList.add('open');
+}));
+
+// ── TIMELINE EXPAND ───────────────────────────────────────────
+function toggleTl(item){item.classList.toggle('open')}
+
+// ── ABOUT HIGHLIGHT EXPAND ────────────────────────────────────
+function toggleHi(header){header.closest('.about-hi').classList.toggle('open')}
+
+// ── SMOOTH ANCHORS ────────────────────────────────────────────
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));
+  if(t){e.preventDefault();scrollTo({top:t.getBoundingClientRect().top+scrollY-navbar.offsetHeight-16,behavior:'smooth'});}
+}));
+
+// ── ACTIVE NAV ────────────────────────────────────────────────
+const navLinks=document.querySelectorAll('.nav-link');
+const sobs=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting){
+    navLinks.forEach(l=>l.style.color='');
+    const a=document.querySelector(`.nav-link[href="#${e.target.id}"]`);
+    if(a)a.style.color='var(--accent)';
+  }
+}),{threshold:.4});
+document.querySelectorAll('section[id]').forEach(s=>sobs.observe(s));
+
+// ── TOAST ─────────────────────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2600);
+}
+function copyText(txt,msg){navigator.clipboard.writeText(txt).then(()=>showToast(msg||'Đã copy!'))}
+
+// ── EMAILJS CONTACT FORM ──────────────────────────────────────
+// 🔧 SETUP: Đăng ký tại emailjs.com → tạo Service & Template → điền 3 giá trị bên dưới
+const EMAILJS_SERVICE_ID  = 'YOUR_SERVICE_ID';   // ← thay bằng Service ID của bạn
+const EMAILJS_TEMPLATE_ID = 'YOUR_TEMPLATE_ID';  // ← thay bằng Template ID
+const EMAILJS_PUBLIC_KEY  = 'YOUR_PUBLIC_KEY';   // ← thay bằng Public Key
+
+function sendEmail(e){
+  e.preventDefault();
+  const btn=document.getElementById('submit-btn');
+  const txt=document.getElementById('submit-text');
+  const form=document.getElementById('contact-form');
+
+  // Demo mode if keys not configured
+  if(EMAILJS_PUBLIC_KEY==='YOUR_PUBLIC_KEY'){
+    showToast('✅ Demo: Cần cài đặt EmailJS để gửi email thật!');
+    return;
+  }
+
+  btn.disabled=true;
+  txt.textContent='Đang gửi...';
+  emailjs.init(EMAILJS_PUBLIC_KEY);
+  emailjs.sendForm(EMAILJS_SERVICE_ID,EMAILJS_TEMPLATE_ID,form)
+    .then(()=>{
+      showToast('✅ Tin nhắn đã được gửi thành công!');
+      form.reset();
+      btn.disabled=false;txt.textContent='Gửi tin nhắn';
+    })
+    .catch(err=>{
+      showToast('❌ Gửi thất bại. Vui lòng thử lại!');
+      console.error('EmailJS error:',err);
+      btn.disabled=false;txt.textContent='Gửi tin nhắn';
+    });
+}
+
+// ── EDIT MODE ─────────────────────────────────────────────────
+let editMode=false;
+// IDs of elements that should be contenteditable in edit mode
+const EDITABLE_IDS=[
+  'e-firstname','e-lastname','e-hero-title','e-hero-desc',
+  'e-avail','e-badge-title','e-badge-sub',
+  'e-about-1','e-about-2','e-about-3',
+  'e-location','e-email','e-phone',
+  'e-hi-1-title','e-hi-1-body','e-hi-2-title','e-hi-2-body',
+  'e-hi-3-title','e-hi-3-body','e-hi-4-title','e-hi-4-body',
+  'e-skills-sub',
+  'e-edu1-period','e-edu1-title','e-edu1-org','e-edu1-sum','e-edu1-detail',
+  'e-edu2-period','e-edu2-title','e-edu2-org','e-edu2-sum','e-edu2-detail',
+  'e-act1-title','e-act1-org','e-act1-sum','e-act1-detail',
+  'e-act2-title','e-act2-org','e-act2-sum','e-act2-detail',
+  'e-creator-desc',
+  'e-contact-email','e-contact-phone',
+  'stat-1','stat-1-lbl','stat-2','stat-2-lbl','stat-3','stat-3-lbl',
+];
+
+function toggleEditMode(){
+  editMode=!editMode;
+  document.body.classList.toggle('edit-mode',editMode);
+  document.getElementById('edit-bar').classList.toggle('show',editMode);
+  document.getElementById('edit-btn-label').textContent=editMode?'Đang chỉnh sửa...':'Chỉnh sửa trang';
+
+  EDITABLE_IDS.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) el.contentEditable=editMode?'true':'false';
+  });
+
+  if(editMode){
+    showToast('✏️ Chế độ chỉnh sửa đã bật. Nhấn vào text để sửa!');
+  }
+}
+
+// Save: serialize changes to localStorage
+function saveEdits(){
+  const saved={};
+  EDITABLE_IDS.forEach(id=>{
+    const el=document.getElementById(id);
+    if(el) saved[id]=el.innerHTML;
+  });
+  // Also save avatar if changed
+  const avatarImg=document.querySelector('#avatar-img-wrap img');
+  if(avatarImg) saved['__avatar__']=avatarImg.src;
+  localStorage.setItem('portfolio_edits',JSON.stringify(saved));
+  showToast('💾 Đã lưu! (lưu trong trình duyệt này)');
+}
+
+// Load saved edits on page load
+function loadSavedEdits(){
+  const raw=localStorage.getItem('portfolio_edits');
+  if(!raw)return;
+  try{
+    const saved=JSON.parse(raw);
+    Object.entries(saved).forEach(([id,html])=>{
+      if(id==='__avatar__'){
+        // Restore avatar
+        const wrap=document.getElementById('avatar-img-wrap');
+        if(wrap){
+          const ph=document.getElementById('avatar-placeholder');
+          if(ph)ph.remove();
+          const img=document.createElement('img');
+          img.src=html;img.alt='Hoàng Mạnh Đạt';
+          img.style.cssText='width:100%;height:100%;object-fit:cover;object-position:top center';
+          wrap.insertBefore(img,wrap.firstChild);
+        }
+      } else {
+        const el=document.getElementById(id);
+        if(el)el.innerHTML=html;
+      }
+    });
+  }catch(e){console.warn('Load edits failed',e);}
+}
+loadSavedEdits();
+
+// Stat inline edit popup
+function editStat(wrapper,label){
+  if(!editMode)return;
+  const valEl=wrapper.querySelector('.stat-val');
+  const lblEl=wrapper.querySelector('.stat-lbl');
+  const newVal=prompt(`Nhập giá trị mới cho "${label}":`,valEl.textContent);
+  if(newVal!==null&&newVal.trim())valEl.textContent=newVal.trim();
+  const newLbl=prompt('Nhập nhãn mới (bỏ trống để giữ nguyên):','');
+  if(newLbl!==null&&newLbl.trim())lblEl.textContent=newLbl.trim();
+}
+
+// ── AVATAR UPLOAD ─────────────────────────────────────────────
+function handleAvatarUpload(event){
+  const file=event.target.files[0];
+  if(!file)return;
+  if(file.size>5*1024*1024){showToast('❌ File quá lớn! Tối đa 5MB.');return;}
+  const reader=new FileReader();
+  reader.onload=function(e){
+    const wrap=document.getElementById('avatar-img-wrap');
+    const ph=document.getElementById('avatar-placeholder');
+    // Remove placeholder
+    if(ph)ph.style.display='none';
+    // Remove existing img if any
+    const existing=wrap.querySelector('img');
+    if(existing)existing.remove();
+    // Create new img
+    const img=document.createElement('img');
+    img.src=e.target.result;
+    img.alt='Hoàng Mạnh Đạt';
+    img.style.cssText='width:100%;height:100%;object-fit:cover;object-position:top center;border-radius:inherit';
+    wrap.insertBefore(img,wrap.firstChild);
+    showToast('✅ Ảnh đã được cập nhật!');
+  };
+  reader.readAsDataURL(file);
+}
+
+// Prevent editing non-text elements accidentally
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&editMode)toggleEditMode();
+});
+</script>
+
+<!-- Schema.org -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Hoàng Mạnh Đạt","jobTitle":"Sinh viên Luật","affiliation":{"@type":"EducationalOrganization","name":"Trường Đại học Luật Hà Nội"},"email":"Hoangmanhdatofficial@gmail.com","telephone":"+84332189239"}</script>
+</body>
+</html>
